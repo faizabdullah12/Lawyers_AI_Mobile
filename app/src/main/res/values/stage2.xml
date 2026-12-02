@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warna tambahan Tahap 2 (modal gelap ala shared-modal.js / shared-otp.js) -->
+    <color name="card_dark">#1E293B</color>
+    <color name="lai_border">#14FFFFFF</color>
+    <color name="lai_input_bg">#0DFFFFFF</color>
+    <color name="lai_text1">#F1F5F9</color>
+    <color name="lai_text4">#334155</color>
+    <color name="slate600">#475569</color>
+    <color name="blue400">#60A5FA</color>
+    <color name="blue700">#2563EB</color>
+    <color name="emerald400">#34D399</color>
+    <color name="emerald500">#10B981</color>
+    <color name="amber400">#FBBF24</color>
+    <color name="amber500">#F59E0B</color>
+    <color name="red400">#F87171</color>
+
+    <!-- Tema dialog: transparan, background gelap 0.8 -->
+    <style name="Theme.LawyersAI.Dialog" parent="Theme.AppCompat.Light.Dialog">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.8</item>
+    </style>
+
+    <!-- Style teks form (setara .form-label, .error-message, .form-input) -->
+    <style name="Lai" />
+
+    <style name="Lai.Label">
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/slate500</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="Lai.Error">
+        <item name="android:textColor">@color/red500</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:visibility">gone</item>
+    </style>
+
+    <style name="Lai.EditInner">
+        <item name="android:background">@null</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:padding">16dp</item>
+        <item name="android:textColor">@color/slate900</item>
+        <item name="android:textColorHint">@color/slate300</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="Lai.EditBox" parent="Lai.EditInner">
+        <item name="android:background">@drawable/bg_input</item>
+        <item name="android:minHeight">54dp</item>
+    </style>
+
+    <style name="Lai.OtpBox">
+        <item name="android:background">@drawable/bg_otp_box</item>
+        <item name="android:gravity">center</item>
+        <item name="android:inputType">number</item>
+        <item name="android:digits">0123456789</item>
+        <item name="android:selectAllOnFocus">true</item>
+        <item name="android:cursorVisible">false</item>
+        <item name="android:textColor">@color/lai_text1</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:padding">0dp</item>
+    </style>
+
+    <style name="Lai.ModalBtn">
+        <item name="android:background">@drawable/bg_btn_white12</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">22dp</item>
+        <item name="android:paddingEnd">22dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>

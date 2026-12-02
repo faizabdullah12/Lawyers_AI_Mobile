@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.LawyersAI" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/blue500</item>
+        <item name="colorPrimaryVariant">@color/blue600</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="android:statusBarColor">@color/slate900</item>
+        <item name="android:navigationBarColor">@color/slate900</item>
+        <item name="android:windowBackground">@color/slate900</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Palet TERANG (setara variabel CSS di shared.css) -->
+    <color name="t_bg_base">#F0F4FA</color>
+    <color name="t_bg_sidebar">#FFFFFF</color>
+    <color name="t_bg_card">#FFFFFF</color>
+    <color name="t_bg_hover">#0F2563EB</color>
+    <color name="t_bg_input">#F8FAFC</color>
+    <color name="t_border">#E2E8F2</color>
+    <color name="t_text1">#0D1829</color>
+    <color name="t_text2">#475569</color>
+    <color name="t_text3">#94A3B8</color>
+    <color name="t_text4">#CBD5E1</color>
+    <color name="t_accent">#2563EB</color>
+    <color name="t_nav_active_bg">#142563EB</color>
+    <color name="t_nav_active_border">#262563EB</color>
+    <color name="t_nav_icon_active_bg">#1A2563EB</color>
+    <color name="t_nav_icon_active_border">#332563EB</color>
+    <color name="t_hero_start">#1E3A6E</color>
+    <color name="t_hero_mid">#2563EB</color>
+    <color name="t_hero_end">#1D4ED8</color>
+    <color name="t_premium_start">#FFFBEB</color>
+    <color name="t_premium_end">#FEF3C7</color>
+    <color name="t_premium_border">#59F59E0B</color>
+    <color name="t_premium_title">#78350F</color>
+    <color name="t_premium_sub">#B45309</color>
+    <color name="t_premium_tag_bg">#1A78350F</color>
+    <color name="t_premium_tag_fg">#92400E</color>
+    <color name="t_premium_tag_border">#3378350F</color>
+    <color name="t_toggle_bg">#BFDBFE</color>
+    <color name="t_toggle_border">#93C5FD</color>
+    <color name="t_knob">#F59E0B</color>
+    <color name="t_toast_bg">#FFFFFF</color>
+    <color name="t_toast_border">#E2E8F2</color>
+</resources>

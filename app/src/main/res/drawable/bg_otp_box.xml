@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- error -->
+    <item android:state_selected="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#0FEF4444" />
+            <stroke android:width="2dp" android:color="@color/red500" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <!-- fokus -->
+    <item android:state_focused="true">
+        <shape android:shape="rectangle">
+            <solid android:color="#0F3B82F6" />
+            <stroke android:width="2dp" android:color="@color/blue500" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <!-- terisi -->
+    <item android:state_activated="true">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/lai_input_bg" />
+            <stroke android:width="2dp" android:color="@color/blue500" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+    <!-- normal -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/lai_input_bg" />
+            <stroke android:width="2dp" android:color="#1AFFFFFF" />
+            <corners android:radius="12dp" />
+        </shape>
+    </item>
+</selector>
