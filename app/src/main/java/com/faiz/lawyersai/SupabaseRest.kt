@@ -167,4 +167,42 @@ object SupabaseRest {
     /** DELETE. path contoh: "messages?id=eq.<id>". */
     suspend fun delete(path: String): Boolean =
         exec("DELETE", path, null, mapOf("Prefer" to "return=minimal")).ok
+
+    /** UPDATE dengan pesan error. path contoh: "mitra_ahli?id=eq.<id>". */
+    suspend fun update(path: String, body: JSONObject): Result<Unit> {
+        val r = exec("PATCH", path, body, mapOf("Prefer" to "return=minimal"))
+        if (r.ok) return Result.success(Unit)
+        val msg = runCatching { JSONObject(r.body).str("message") }.getOrNull().orEmpty()
+        return Result.failure(Exception(msg.ifBlank { "HTTP ${r.code}" }))
+    }
+
+    /** Unggah file ke Supabase Storage. Mengembalikan URL publik. */
+    suspend fun uploadStorage(bucket: String, path: String, bytes: ByteArray, mime: String): Result<String> {
+        val tok = token() ?: run {
+            onUnauthorized?.invoke()
+            return Result.failure(Exception("Sesi login berakhir"))
+        }
+        return withContext(Dispatchers.IO) {
+            try {
+                val req = Request.Builder()
+                    .url("${SupabaseConfig.URL}/storage/v1/object/$bucket/$path")
+                    .addHeader("apikey", SupabaseConfig.ANON_KEY)
+                    .addHeader("Authorization", "Bearer $tok")
+                    .addHeader("x-upsert", "true")
+                    .post(bytes.toRequestBody(mime.toMediaType()))
+                    .build()
+                client.newCall(req).execute().use { res ->
+                    if (res.isSuccessful) {
+                        Result.success("${SupabaseConfig.URL}/storage/v1/object/public/$bucket/$path")
+                    } else {
+                        val msg = runCatching { JSONObject(res.body?.string().orEmpty()).str("message") }
+                            .getOrNull().orEmpty()
+                        Result.failure(Exception(msg.ifBlank { "HTTP ${res.code}" }))
+                    }
+                }
+            } catch (e: IOException) {
+                Result.failure(Exception("Tidak ada koneksi internet. Periksa jaringan kamu."))
+            }
+        }
+    }
 }

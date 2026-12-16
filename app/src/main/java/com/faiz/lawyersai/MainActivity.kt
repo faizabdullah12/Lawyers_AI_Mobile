@@ -173,6 +173,7 @@ class MainActivity : AppCompatActivity() {
             "konsultasi" -> KonsultasiFragment.newInstance(arg)
             "mitra" -> MitraFragment()
             "chat" -> ChatFragment.newInstance(arg)
+            "dashboard-mitra" -> DashboardMitraFragment()
             "profil-advokat" -> ProfilAdvokatFragment.newInstance(arg)
             else -> {
                 val (title, stage) = pageInfo(currentKey)
@@ -194,8 +195,7 @@ class MainActivity : AppCompatActivity() {
         "arsip" -> "Arsip Kasus" to "Tahap 7"
         "upgrade" -> "Upgrade PRO" to "Tahap 7"
         "profile" -> "Profil" to "Tahap 7"
-        "dashboard-mitra" -> "Dashboard Mitra" to "Tahap 6"
-        "daftar-mitra" -> "Daftar Mitra" to "Tahap 6"
+        "daftar-mitra" -> "Daftar Mitra" to "Tahap 9"
         "pengaduan" -> "Pengaduan" to "Tahap 7"
         else -> key to "tahap berikutnya"
     }
