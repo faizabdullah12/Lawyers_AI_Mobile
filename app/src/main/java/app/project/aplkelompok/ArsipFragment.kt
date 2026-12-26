@@ -1,5 +1,7 @@
 package app.project.aplkelompok
 
+import android.content.res.ColorStateList
+import android.graphics.Color
 import android.os.Bundle
 import android.view.View
 import androidx.fragment.app.Fragment
@@ -59,7 +61,11 @@ class ArsipFragment : Fragment(R.layout.fragment_arsip) {
                     "sedang_ditangani" -> "Sedang Ditangani"
                     "selesai" -> "Selesai"
                     "ditutup" -> "Ditutup"
-                    else -> "Menunggu"
+                    else -> {
+                        ib.tvStatus.setTextColor(Color.parseColor("#C2410C"))
+                        ib.tvStatus.backgroundTintList = ColorStateList.valueOf(Color.parseColor("#FFEDD5"))
+                        "Menunggu"
+                    }
                 }
                 val date = r.str("created_at")
                 ib.tvDate.text = mFmtDate(date).ifBlank { date.take(10) }
