@@ -168,7 +168,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="5dp"
                     android:letterSpacing="0.1"
-                    android:text="Upgrade → Rp 150K"
+                    android:text="Aktifkan PRO"
                     android:textAllCaps="true"
                     android:textColor="@color/t_premium_sub"
                     android:textSize="9sp"
